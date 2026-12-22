@@ -13,7 +13,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #ed762e;outline-offset:4p
 body:after{content:'';position:fixed;inset:0;pointer-events:none;background:var(--noise);opacity:.09;mix-blend-mode:overlay;z-index:9}
 main{min-height:100vh;background:repeating-linear-gradient(2deg,#2d100725 0 1px,transparent 2px 6px),repeating-linear-gradient(179deg,#60281020 0 2px,transparent 4px 14px),linear-gradient(90deg,#522914,#ab6940 36%,#995834 68%,#522914)}
 .room{position:relative;isolation:isolate;padding:clamp(32px,7vh,86px) 3vw 0}
-.room:before{content:'';position:absolute;inset:0 0 12%;background:radial-gradient(ellipse at 47% 20%,#c7d4b967,transparent 75%),repeating-linear-gradient(90deg,#0001 0 1px,transparent 2px 7px),linear-gradient(115deg,#75978b,#3a605c);box-shadow:inset 0 -45px 80px #0b241e88,0 8px 20px #29160799;z-index:-2}
+.room:before{content:'';position:absolute;inset:0 0 10%;background:#622e22 url("sunset.webp") center center/100% 100% no-repeat;box-shadow:inset 0 -22px 32px #42170c70,0 3px 0 #e7a36b,0 10px 18px #280e0bc9;z-index:-2}
+.room:after{content:'';position:absolute;inset:auto 0 0;height:10%;z-index:-1;background:linear-gradient(100deg,#ff9b4566,transparent 44%,#3d141740);box-shadow:0 9px 16px #33160875,inset 0 -4px #4a1f13,inset 0 -6px #b87749}
+@media(min-width:851px){.room{padding:clamp(55px,6vw,105px) 0 0}.room .tv,.room .feet{width:min(1080px,74vw)}.room .tv{box-shadow:inset 0 4px 3px #fff5df,inset 6px 0 8px #ffc67e,inset -7px -9px 9px #5f413a80,0 6px #857961,0 11px #4b4132,14px 26px 35px #170d09ba}}
+@media(max-width:850px){main .room{padding-top:31vw}.room:before{background:linear-gradient(transparent 28vw,#432122 41vw),url("sunset.webp") center top/100% auto no-repeat,#432122}}
 .tv,.feet,.paper{width:min(1080px,100%);margin:auto}
 .tv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 18%;gap:2%;padding:2.4% 2.5% 1.6%;padding:clamp(16px,2.4vw,30px);border-radius:4% / 7%;background:linear-gradient(115deg,#fff5d9,#ded4b8 58%,#c1b79d);box-shadow:inset 0 4px 3px #ffffef,inset 5px 0 7px #fff9,inset -7px -9px 9px #5f513e80,0 6px #857961,0 11px #4b4132,10px 25px 33px #170d09aa}
 .tv:after{content:'';position:absolute;inset:10px;border:1px solid #665c464d;box-shadow:0 1px #fff8;border-radius:3% / 6%;pointer-events:none}
