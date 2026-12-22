@@ -86,7 +86,17 @@ const channels = [
  {id:'35DuGVo9G9M',name:"St. Louis interview",category:"Interview",source:"STWEEKLY"},
  {id:'k_uo8j7RAAs',name:"Hawaiian Wedding",category:"Baywatch",source:"genaleenet"},
  {id:'VvKXipNhGnA',name:"Yasmine & Jaason Simmons",category:"Baywatch · 1994",source:"BaywatchChannel"},
- {id:'7vjuFkxCcbo',name:"Caroline to the rescue",category:"Baywatch · Season 6",source:"COMPLETESERIES"}
+ {id:'7vjuFkxCcbo',name:"Caroline to the rescue",category:"Baywatch · Season 6",source:"COMPLETESERIES"},
+ {"id":"mj7wlwQmm7c","name":"Caroline saves a little boy","category":"Baywatch · Season 6","source":"Baywatch · Official channel"},
+ {"id":"ms4iaSJE_jA","name":"The Lake","category":"TV movie trailer · 1998","source":"lorosbuenos"},
+ {"id":"CYoflOg1AYE","name":"Crowned and Dangerous · Clip 2","category":"TV movie scene","source":"Meghan McKenzie"},
+ {"id":"YDDYp8dEopc","name":"Neely pulls Caroline from the water","category":"Baywatch · Season 6","source":"COMPLETESERIES"},
+ {"id":"DUxqCD0ZE88","name":"Yasmine as LeeAnn","category":"One Life to Live","source":"Teresa Majewski"},
+ {"id":"uIPi3OKFWkc","name":"Undercover Angel","category":"Trailer and bonus scenes","source":"Bryan Michael"},
+ {"id":"zp2NfBmrLFs","name":"Caroline & Logan","category":"Baywatch · Montage","source":"BAIWATCH ULTIMATE"},
+ {"id":"BTQ3xQJRJgI","name":"Crowned and Dangerous · Clip 3","category":"TV movie scene","source":"Meghan McKenzie"},
+ {"id":"Ag-M1vca-0M","name":"Inside Baywatch","category":"Behind the scenes · 1995","source":"haylsgo"},
+ {"id":"OPRzoUy7_RE","name":"Motorola commercial","category":"Commercial · 1999","source":"Mr^Burns - Obscure Games & Software Tester"}
 ];
 const $=id=>document.getElementById(id);let current=0,powered=true,flashTimer;const pad=n=>String(n+1).padStart(2,'0');
 const buttons=channels.map((c,i)=>{const btn=document.createElement('button');btn.className='station';btn.innerHTML='<span class="num"></span><span><span class="station-name"></span><span class="station-category"></span></span><span class="signal" aria-hidden="true"></span>';btn.querySelector('.num').textContent=pad(i);btn.querySelector('.station-name').textContent=c.name;btn.querySelector('.station-category').textContent=c.category;btn.onclick=()=>select(i);$('guide').append(btn);return btn;});
