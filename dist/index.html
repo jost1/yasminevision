@@ -55,7 +55,14 @@ h1{font-size:clamp(21px,3vw,32px)}
 .eyebrow,.num{font:bold 15px monospace;color:#9b351e}
 .source,.hint,footer,.station-category{font-size:14px}
 .watch{color:inherit;font-weight:bold;font-size:14px;text-underline-offset:4px}
-.guide-head{padding:10px 0}
+.guide-head{padding:14px 0 2px;cursor:pointer;list-style:none;min-height:48px}
+.guide-head::-webkit-details-marker{display:none}
+.guide-head:focus-visible{outline:2px solid #9b351e;outline-offset:4px}
+.guide-head .label{font:bold 22px Georgia,serif}
+.guide-head .action{font:bold 14px Arial;color:#92331e}
+.guide-head:hover .action{text-decoration:underline}
+details[open] .show,details:not([open]) .hide{display:none}
+details .hint{margin:10px 0}
 .guide{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
 .station{border:0;border-top:1px dotted #726546;background:transparent;text-align:left;padding:11px 4px}
 .station.active,.station:hover{background:#dfaf5366}
@@ -75,7 +82,7 @@ footer{text-align:center;color:#ffeed6;padding:26px 12px;text-shadow:0 1px 3px b
 <div class="keys"><button id="prev" aria-label="Previous channel">−</button><button id="next" aria-label="Next channel">+</button></div>
 <div class="speaker"></div><div class="switches"><button id="shuffle">Random</button><button id="power" aria-label="Power" title="Power" aria-pressed="true">⏻</button></div></div></section>
 <div class="feet"><i></i><i></i></div></div><div class="paper"><section class="now" aria-live="polite"><div><div class="eyebrow" id="onAir">CH 01 · ON AIR</div><h1 id="title">Caroline's first scene</h1><div class="source" id="source">Baywatch</div></div><a class="watch" id="watch" href="#" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></section>
-<section aria-label="Channel guide"><div class="guide-head"><h2>Channel guide</h2><div class="hint">Use + / − or your keyboard's up and down keys</div></div><div class="guide" id="guide"></div></section>
+<details><summary class="guide-head"><span class="label">Channel guide</span><span class="action"><span class="show">+ Show all</span><span class="hide">− Hide</span></span></summary><div class="hint">Use + / − or your keyboard's up and down keys</div><div class="guide" id="guide"></div></details>
 </div><footer>Unofficial fan project. Videos are streamed from their original YouTube uploads.<div style="margin-top:6px;font-weight:700">Brought to you by Radcorp AS.</div></footer>
 </main>
 <script>
