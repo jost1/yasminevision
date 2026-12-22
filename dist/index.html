@@ -72,9 +72,32 @@ footer{text-align:center;color:#ffeed6;padding:26px 12px;text-shadow:0 1px 3px b
 @media(max-width:850px){.tv{grid-template-columns:1fr}.hardware{flex-direction:row;padding:12px;gap:10px}.display{width:18%}.dial{width:60px;flex:none;margin:0}.keys,.switches{width:24%}.speaker{min-height:40px}.trim{padding:10px 0}.channel,.hint{display:none}.guide{grid-template-columns:1fr}.tv{gap:6px}.room{padding-top:28px}}
 @media(max-width:570px){.hardware{display:grid;grid-template-columns:1fr 1.4fr 1.6fr;padding:9px;gap:7px}.keys,.switches,.display{width:100%}.dial,.speaker,.led{display:none}.switches button{padding:2px}.display{font-size:24px}.tv{padding:13px}.tv:after{inset:6px}.now{align-items:start;flex-direction:column}.paper{padding:18px}.screen{aspect-ratio:1.5}.room{padding-inline:2vw}.bezel{padding:4%}.trim{gap:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body:after,.screen:after{display:none}
+.screen.switching iframe{visibility:hidden}
+.deck{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:13px;background:linear-gradient(#aea58e,#d8cfb6);padding:8px 14px;border-radius:9px;box-shadow:inset 1px 2px 4px #564a36a1,0 1px #fff9}
+.deck button{background:linear-gradient(#57554d,#2a2925);border:1px solid #322f28;border-radius:5px;color:#fff6df;font:bold 14px Arial;min-height:39px;min-width:74px;padding:0 12px;box-shadow:inset 0 2px 2px #fff5,0 3px #171612,0 5px 4px #0005}
+.deck button:active,.deck button[aria-expanded=true]{translate:0 2px;box-shadow:inset 0 2px 5px #0007}
+.deck button:disabled{opacity:.6;cursor:default}
+.deck #mute[aria-pressed=true]{color:#ffc278}
+.deck .dial{width:46px;height:46px;margin:3px 5px 3px 15px;cursor:grab;flex:none}
+#volume:focus-visible{outline:3px solid #b14018;outline-offset:5px}
+#level{font:bold 13px monospace;text-shadow:0 1px #fff9;min-width:7ch}
+#transport{display:flex;align-items:center;gap:10px;background:#34322c;color:#ffe0a7;font:14px monospace;padding:10px 14px;border-radius:6px;box-shadow:inset 0 3px 5px #0008;margin-top:8px}
+#transport[hidden],.deck[hidden]{display:none}
+#seek{flex:1;min-width:0;accent-color:#eda351;cursor:pointer}
+@media(max-width:570px){.deck{padding:6px 3px;gap:4px}.deck button{min-width:0;padding:0 7px;font-size:13px}.deck .dial{display:block;width:36px;height:36px;margin:4px 6px}#level{font-size:12px;min-width:4ch}.voltext{display:none}#transport{font-size:12px;padding:8px;gap:4px}}
+@media(max-width:360px){.deck{flex-wrap:wrap}#level{display:none}}
 </style></head><body><main><div class="room"><section class="tv" aria-label="Television"><div class="left"><div class="bezel"><div class="screen" id="screen"><iframe id="video" title="Yasmine Bleeth clip" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write; web-share; accelerometer; gyroscope" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="tuning" id="tuning" aria-hidden="true"></div></div></div>
   
-<div class="trim"><span class="stripes"></span><span class="logo">Yasmine TV</span></div></div>
+<div class="trim"><span class="stripes"></span><span class="logo">Yasmine TV</span></div><div class="deck" id="deck" role="group" aria-label="Playback controls">
+<button id="play" disabled>Play</button>
+<button id="mute" disabled aria-pressed="true">Unmute</button>
+<button id="scrub" disabled aria-expanded="false" aria-controls="transport">Seek</button>
+<div class="dial" id="volume" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" title="Drag, scroll or use arrow keys for volume"><i></i></div>
+<span id="level"><span class="voltext">VOL </span><output id="amount">50%</output></span>
+</div>
+<div id="transport" hidden><span id="elapsed">0:00</span><input type="range" id="seek" aria-label="Playback position" min="0" max="1" value="0" step="1"><span id="duration">0:00</span></div>
+</div>
 <div class="hardware">
 <div class="display" id="display" aria-live="polite">01</div>
 <div class="channel"><span class="led" id="led"></span>CHANNEL</div>
@@ -111,8 +134,134 @@ const channels = [
 const $=id=>document.getElementById(id);let current=0,powered=true,flashTimer;const pad=n=>String(n+1).padStart(2,'0');
 const buttons=channels.map((c,i)=>{const btn=document.createElement('button');btn.className='station';btn.innerHTML='<span class="num"></span><span><span class="station-name"></span><span class="station-category"></span></span><span class="signal" aria-hidden="true"></span>';btn.querySelector('.num').textContent=pad(i);btn.querySelector('.station-name').textContent=c.name;btn.querySelector('.station-category').textContent=c.category;btn.onclick=()=>select(i);$('guide').append(btn);return btn;});
 function update(){ $('dial').style.setProperty('--turn',(current*360/channels.length)+'deg');const c=channels[current];$('display').textContent=powered?pad(current):'--';$('onAir').textContent=powered?'CH '+pad(current)+' · ON AIR':'STANDBY';$('title').textContent=c.name;$('source').textContent=c.source;$('watch').href='https://www.youtube.com/watch?v='+c.id;$('power').setAttribute('aria-pressed',String(powered));$('led').classList.toggle('off',!powered);$('screen').classList.toggle('off',!powered);buttons.forEach((b,i)=>{b.classList.toggle('active',powered&&i===current);b.setAttribute('aria-pressed',String(powered&&i===current));});}
-function select(i,initial=false){current=(i+channels.length)%channels.length;powered=true;update();let c=channels[current];$('video').title=c.name+' — YouTube';$('video').src='https://www.youtube-nocookie.com/embed/'+c.id+'?autoplay=1&mute='+(initial?'1':'0')+'&rel=0&playsinline=1';clearTimeout(flashTimer);if(!initial){$('tuning').textContent='CH '+pad(current);$('tuning').classList.add('active');flashTimer=setTimeout(()=>$('tuning').classList.remove('active'),270);}}
-$('prev').onclick=()=>select(current-1);$('next').onclick=()=>select(current+1);$('shuffle').onclick=()=>select(current+1+Math.floor(Math.random()*(channels.length-1)));$('power').onclick=()=>{if(powered){powered=false;$('video').removeAttribute('src');$('tuning').classList.remove('active');update();}else select(current);};
+let player,ready=false,muted=true,level=50,dragSeek=false,fallback=false,loadingTimer;
+const frame=$('video'), knob=$('volume'), seek=$('seek');
+function volumeUI(){
+  knob.style.setProperty('--turn',(level*2.7-135)+'deg');
+  knob.setAttribute('aria-valuenow',level);
+  $('amount').textContent=level+'%';
+  $('mute').textContent=muted?'Unmute':'Mute';
+  $('mute').setAttribute('aria-pressed',muted);
+}
+function sound(){
+  volumeUI();
+  if(!ready||!powered)return;
+  player.setVolume(level);
+  if(muted)player.mute();else player.unMute();
+}
+function adjust(value){
+  level=Math.max(0,Math.min(100,Math.round(value)));
+  muted=level===0;
+  sound();
+}
+let dragVolume;
+knob.onpointerdown=e=>{
+  knob.setPointerCapture(e.pointerId);
+  dragVolume={x:e.clientX,y:e.clientY,value:level};
+};
+knob.onpointermove=e=>{
+  if(dragVolume)adjust(dragVolume.value+e.clientX-dragVolume.x+dragVolume.y-e.clientY);
+};
+knob.onlostpointercapture=knob.onpointercancel=knob.onpointerup=()=>dragVolume=null;
+knob.addEventListener('wheel',e=>{
+  if(!e.deltaY||e.ctrlKey)return;
+  e.preventDefault();adjust(level-5*Math.sign(e.deltaY));
+},{passive:false});
+knob.onkeydown=e=>{
+  const steps={ArrowUp:5,ArrowRight:5,ArrowDown:-5,ArrowLeft:-5,Home:-100,End:100};
+  if(!(e.key in steps))return;
+  e.stopPropagation();e.preventDefault();adjust(level+steps[e.key]);
+};
+$('mute').onclick=()=>{muted=!muted;if(!muted&&!level)level=50;sound()};
+$('play').onclick=()=>{
+  if([1,3].includes(player.getPlayerState()))player.pauseVideo();
+  else player.playVideo();
+};
+function clock(value){
+  const s=Math.floor(value||0),m=Math.floor(s/60);
+  return (m>=60?Math.floor(m/60)+':'+String(m%60).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0');
+}
+function drawer(open){
+  $('transport').hidden=!open;
+  $('scrub').setAttribute('aria-expanded',open);
+  $('scrub').textContent=open?'Hide':'Seek';
+  dragSeek=false;
+}
+function refresh(){
+  if(!ready||!powered)return;
+  const length=player.getDuration()||0;
+  $('scrub').disabled=length<=0;
+  if($('transport').hidden||dragSeek)return;
+  seek.max=Math.max(1,length);seek.value=player.getCurrentTime()||0;
+  $('elapsed').textContent=clock(seek.value);
+  $('duration').textContent=clock(length);
+}
+$('scrub').onclick=()=>{drawer($('transport').hidden);refresh()};
+seek.oninput=()=>{dragSeek=true;$('elapsed').textContent=clock(seek.value)};
+seek.onchange=()=>{dragSeek=false;player.seekTo(Number(seek.value),true)};
+seek.onpointercancel=seek.onblur=()=>dragSeek=false;
+setInterval(refresh,500);
+function embed(){
+  const c=channels[current];
+  frame.src='https://www.youtube-nocookie.com/embed/'+c.id+'?autoplay=1&mute='+Number(muted)+'&rel=0&playsinline=1&controls='+Number(fallback)+'&enablejsapi='+Number(!fallback)+'&origin='+encodeURIComponent(location.origin);
+}
+function nativeControls(){
+  if(ready||fallback)return;
+  fallback=true;$('deck').hidden=true;
+  if(powered)embed();
+}
+function select(i,initial=false){
+  current=(i+channels.length)%channels.length;
+  powered=true;update();drawer(false);
+  $('deck').hidden=fallback;
+  $('scrub').disabled=true;
+  frame.title=channels[current].name+' — YouTube';
+  clearTimeout(flashTimer);
+  if(!initial){
+    $('screen').classList.add('switching');
+    $('tuning').textContent='CH '+pad(current);
+    $('tuning').classList.add('active');
+    flashTimer=setTimeout(()=>{
+      $('tuning').classList.remove('active');
+      $('screen').classList.remove('switching');
+    },270);
+  }
+  if(ready){sound();player.loadVideoById(channels[current].id)}
+  else if(initial||fallback)embed();
+}
+function onYouTubeIframeAPIReady(){
+  if(fallback)return;
+  player=new YT.Player('video',{events:{
+    onReady:e=>{
+      if(fallback)return;
+      clearTimeout(loadingTimer);player=e.target;ready=true;
+      $('play').disabled=$('mute').disabled=false;
+      if(!powered){player.stopVideo();return}
+      sound();
+      if(current!==0)player.loadVideoById(channels[current].id);
+      else if(player.getPlayerState()!==1)player.playVideo();
+      $('play').textContent=player.getPlayerState()===1?'Pause':'Play';
+    },
+    onStateChange:e=>{
+      if(!ready||!powered)return;
+      $('play').textContent=[1,3].includes(e.data)?'Pause':'Play';
+      if(e.data===0&&player.getPlayerState()===0)select(current+1);
+    },
+    onAutoplayBlocked:()=>{$('play').textContent='Play'},
+    onError:()=>{if(powered)$('onAir').textContent='CH '+pad(current)+' · Try another channel or watch on YouTube'}
+  }});
+}
+$('prev').onclick=()=>select(current-1);
+$('next').onclick=()=>select(current+1);
+$('shuffle').onclick=()=>select(current+1+Math.floor(Math.random()*(channels.length-1)));
+$('power').onclick=()=>{
+  if(!powered){select(current);return}
+  powered=false;drawer(false);$('deck').hidden=true;
+  if(ready)player.stopVideo();else if(fallback)frame.removeAttribute('src');
+  $('tuning').classList.remove('active');update();
+};
+volumeUI();
+loadingTimer=setTimeout(nativeControls,12000);
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select'))return;if(['ArrowUp','ArrowRight','+','='].includes(e.key)){e.preventDefault();select(current+1);}if(['ArrowDown','ArrowLeft','-'].includes(e.key)){e.preventDefault();select(current-1);}});
 
 const dial=$('dial');let start,dragged=false;
@@ -126,5 +275,5 @@ const ctx=tile.getContext('2d'),grain=ctx.createImageData(180,180);
 for(let i=0;i<grain.data.length;i+=4){grain.data[i]=grain.data[i+1]=grain.data[i+2]=Math.random()*255;grain.data[i+3]=255}
 ctx.putImageData(grain,0,0);document.body.style.setProperty('--noise','url('+tile.toDataURL()+')');
 
-</script>
+</script><script src="https://www.youtube.com/iframe_api" async onerror="nativeControls()"></script>
 </body></html>
