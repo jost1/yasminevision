@@ -262,7 +262,7 @@ function onYouTubeIframeAPIReady(){
       $('play').disabled=$('mute').disabled=false;
       if(!powered){player.stopVideo();return}
       sound();
-      if(current!== (channels[requested]?requested:0))player.loadVideoById(channels[current].id);
+      if(current!==startChannel)player.loadVideoById(channels[current].id);
       else if(player.getPlayerState()!==1)player.playVideo();
       $('play').textContent=player.getPlayerState()===1?'Pause':'Play';
     },
@@ -294,7 +294,8 @@ dial.onpointermove=e=>{if(!start)return;const d=e.clientX-start[0]+start[1]-e.cl
 dial.onlostpointercapture=dial.onpointercancel=dial.onpointerup=()=>start=null;
 dial.onclick=e=>{if(!dragged||!e.detail)select(current+1);dragged=false};
 const requested=Number(options.get('channel'))-1;
-select(channels[requested]?requested:0,true);
+const startChannel=channels[requested]?requested:Math.floor(Math.random()*channels.length);
+select(startChannel,true);
 const tile=document.createElement('canvas');tile.width=tile.height=180;
 const ctx=tile.getContext('2d'),grain=ctx.createImageData(180,180);
 for(let i=0;i<grain.data.length;i+=4){grain.data[i]=grain.data[i+1]=grain.data[i+2]=Math.random()*255;grain.data[i+3]=255}
