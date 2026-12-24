@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="Yasmine TV">
 <meta property="og:locale" content="nb_NO">
 <meta property="og:url" content="https://jost1.github.io/yasminevision/">
-<meta property="og:title" content="Yasmine TV – 20 kanaler, bare Yasmine Bleeth">
+<meta property="og:title" content="Yasmine TV – 30 kanaler, bare Yasmine Bleeth">
 <meta property="og:description" content="Virtuell TV med Yasmine Bleeth på alle kanaler. En fan-hyllest til Baywatch-legenden.">
 <meta property="og:image" content="https://jost1.github.io/yasminevision/baywatch.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="375">
 <meta property="og:image:alt" content="Yasmine Bleeth som Caroline Holden på stranden i Baywatch.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Yasmine TV – 20 kanaler, bare Yasmine Bleeth">
+<meta name="twitter:title" content="Yasmine TV – 30 kanaler, bare Yasmine Bleeth">
 <meta name="twitter:description" content="Virtuell TV med Yasmine Bleeth på alle kanaler. En fan-hyllest til Baywatch-legenden.">
 <meta name="twitter:image" content="https://jost1.github.io/yasminevision/baywatch.jpg">
 <meta name="twitter:image:alt" content="Yasmine Bleeth som Caroline Holden på stranden i Baywatch.">
@@ -152,7 +152,17 @@ const channels = [
  {"id":"OPRzoUy7_RE","name":"Motorola commercial","category":"Commercial · 1999","source":"Mr^Burns - Obscure Games & Software Tester"},
  {"id":"3UI-cc4OgWU","name":"A Face to Die For","category":"Full TV movie · 1996","source":"Full TV movie · 1996"},
  {"id":"9t5ZR_Uc1Lc","name":"Talk to Me","category":"Full TV movie · 1996","source":"Full TV movie · 1996"},
- {"id":"RNToKbDDJlQ","name":"Crowned and Dangerous","category":"Full TV movie · 1997","source":"Full TV movie · 1997"}
+ {"id":"RNToKbDDJlQ","name":"Crowned and Dangerous","category":"Full TV movie · 1997","source":"Full TV movie · 1997"},
+ {"id":"YxAZWWOICak","name":"Back on Late Night with Conan O’Brien","category":"Interview · 1998","source":"VHS Archive"},
+ {"id":"GDud1ObqQ94","name":"Caroline spots trouble in the surf","category":"Baywatch · Season 7","source":"Baywatch · Official channel"},
+ {"id":"A9Jtk6XMV-w","name":"Road Rage","category":"TV movie · 1999","source":"Diverse"},
+ {"id":"0Vml07xiKOE","name":"Bobbie Wygant interviews Yasmine","category":"BASEketball · 1998","source":"The Bobbie Wygant Archive"},
+ {"id":"zD_P2cc6AG0","name":"Titans: Coming This Fall","category":"TV promo · 2000","source":"Magnetic Catacombs"},
+ {"id":"MEEPQntpzmw","name":"Nash Bridges: Caitlin’s farewell","category":"Nash Bridges · Season 5 finale","source":"SonnyBurnett1988"},
+ {"id":"JxI7BqZDjCs","name":"Soft & Dri Silken Solid","category":"Commercial · 1997","source":"Jamie Gee"},
+ {"id":"sbt4TdXWqu0","name":"Talk Show: Episode preview","category":"Baywatch · Season 7","source":"BaywatchChannel"},
+ {"id":"eS3cTvIlUr0","name":"BASEketball: One Last Shot","category":"Movie clip · 1998","source":"Movieclips"},
+ {"id":"jN8kxXODiD4","name":"The Lake (Deadly Shores)","category":"TV movie · 1998","source":"David B"}
 ];
 const $=id=>document.getElementById(id);let current=0,powered=true,flashTimer;const pad=n=>String(n+1).padStart(2,'0');
 const buttons=channels.map((c,i)=>{const btn=document.createElement('button');btn.className='station';btn.innerHTML='<span class="num"></span><span><span class="station-name"></span><span class="station-category"></span></span><span class="signal" aria-hidden="true"></span>';btn.querySelector('.num').textContent=pad(i);btn.querySelector('.station-name').textContent=c.name;btn.querySelector('.station-category').textContent=c.category;btn.onclick=()=>select(i);$('guide').append(btn);return btn;});
