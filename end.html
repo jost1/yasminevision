@@ -113,8 +113,33 @@ text-shadow:0 4px #e79631,0 8px #e79631,0 12px #e95e23,0 16px #e95e23,0 20px #97
 footer{bottom:93px;letter-spacing:-1.5px;text-shadow:2px 3px 6px #1c0701}
 .bands{position:absolute;bottom:0;right:0}
 
+/* Cross-screen filter. Positions refer to the 1920 × 1080 lounge crop. */
+.glint{
+ position:absolute;pointer-events:none;mix-blend-mode:screen;
+ width:var(--span);aspect-ratio:1;translate:-50% -50%;transform:rotate(37deg);
+ background:radial-gradient(closest-side,#ffffef 0.8%,#fffad7 2%,#ffd48699 5%,#ffae5040 13%,#f3782100 42%);
+ animation:shimmer var(--period) ease-in-out var(--phase) infinite;
+}
+.glint::before,.glint::after{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse 50% .45%,#fffee8 4%,#ffefbcab 33%,#ffdc8400),
+            radial-gradient(ellipse 46% 1.6%,#ffecadbf,#ffbd6666 36%,#ffa84900),
+            radial-gradient(ellipse 36% 4%,#ffcf8899,#ff9b4300);
+}
+.glint::after{transform:rotate(90deg) scaleX(.89)}
+@keyframes shimmer{
+ 0%,100%{opacity:calc(var(--peak)*.55);scale:.91}
+ 34%{opacity:var(--peak);scale:1}
+ 70%{opacity:calc(var(--peak)*.68);scale:.94}
+ 82%{opacity:calc(var(--peak)*.77);scale:.96}
+}
+@media(prefers-reduced-motion:reduce){.glint{animation:none;opacity:var(--peak)}}
 </style>
 <main>
+<div class="glint" aria-hidden="true" style="left:1763px;top:485px;--span:532px;--peak:0.98;--period:8s;--phase:-2s"></div>
+<div class="glint" aria-hidden="true" style="left:1156px;top:312px;--span:260px;--peak:0.83;--period:6.7s;--phase:-5s"></div>
+<div class="glint" aria-hidden="true" style="left:438px;top:289px;--span:305px;--peak:0.38;--period:9.4s;--phase:-3s"></div>
+<div class="glint" aria-hidden="true" style="left:1656px;top:900px;--span:226px;--peak:0.74;--period:7.5s;--phase:-0.5s"></div>
 <header>
 <svg width="98" height="98" viewBox="0 0 100 100" aria-hidden="true">
 <clipPath id="disc"><circle cx="50" cy="50" r="49"/></clipPath>
